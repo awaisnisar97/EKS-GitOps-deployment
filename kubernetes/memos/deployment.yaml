@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: memos
-        image: 594566440241.dkr.ecr.eu-west-2.amazonaws.com/eks-memos:pending-build
+        image: 594566440241.dkr.ecr.eu-west-2.amazonaws.com/eks-memos:e3dfb78930e81bd35eb607abd99840524f150773
         ports:
         - containerPort: 8081
         env: 

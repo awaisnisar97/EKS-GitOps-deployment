@@ -53,6 +53,8 @@ RUN addgroup -S memos && \
 
 ENV MEMOS_DATA=/var/opt/memos
 
+RUN apk upgrade --no-cache
+
 USER memos
 
 EXPOSE 8081

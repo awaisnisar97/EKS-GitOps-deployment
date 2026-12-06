@@ -24,3 +24,36 @@ resource "aws_iam_role" "eks-memos-github-ecr" {
     ]
   })
 }
+
+resource "aws_iam_policy" "eks-ecr" {
+  name = "eks-ecr"
+  policy = jsonencode({
+
+    "Version" : "2012-10-17",
+    "Statement" : [
+      {
+        "Effect" : "Allow",
+        "Action" : [
+          "ecr:CompleteLayerUpload",
+          "ecr:UploadLayerPart",
+          "ecr:InitiateLayerUpload",
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:PutImage",
+          "ecr:BatchGetImage"
+        ],
+        "Resource" : aws_ecr_repository.memos.arn
+      },
+      {
+        "Effect" : "Allow",
+        "Action" : "ecr:GetAuthorizationToken",
+        "Resource" : "*"
+      }
+    ]
+    }
+  )
+}
+
+resource "aws_iam_role_policy_attachment" "github_ecr" {
+  role       = aws_iam_role.eks-memos-github-ecr.name
+  policy_arn = aws_iam_policy.eks-ecr.arn
+}

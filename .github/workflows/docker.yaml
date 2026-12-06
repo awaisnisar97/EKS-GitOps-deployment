@@ -84,3 +84,11 @@ jobs:
                IMAGE_TAG: ${{ github.sha }}
              run: |
                sed -i "s|image: .*|image: $REGISTRY/$REPOSITORY:$IMAGE_TAG|" kubernetes/memos/deployment.yaml
+            
+           - name: commit and push updated memos image 
+             run: |
+                git config user.name "github-actions[bot]"
+                git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                git add kubernetes/memos/deployment.yaml
+                git commit -m "update memos image"
+                git push

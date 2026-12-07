@@ -25,6 +25,8 @@ resource "aws_db_instance" "rds" {
   manage_master_user_password = true
   port                        = var.port
   multi_az                    = false
+  auto_minor_version_upgrade  = true
+  copy_tags_to_snapshot       = true
 }
 
 #Creating a security group for the RDS

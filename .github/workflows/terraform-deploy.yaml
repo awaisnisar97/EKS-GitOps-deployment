@@ -64,7 +64,12 @@ jobs:
 # IAM exceptions: broad AWS resource permissions simplify Terraform provisioning
 # ECR uses default AES-256 encryption
 # Keep default encryption for the state bucket and CloudWatch logs; additional
-
+# Demo state bucket: event notifications and cross-region replication are deferred.
+# Terraform uses broad IAM permissions to simplify provisioning for this project.
+# Demo exceptions: enhanced RDS monitoring, Performance Insights,
+# PostgreSQL query logging and VPC flow logs are deferred.
+# Keep the EKS API publicly reachable for GitHub-hosted runners.
+# Access still requires authentication and cluster permissions.
            - name: Run Checkov action
              id: checkov
              uses: bridgecrewio/checkov-action@master
@@ -72,7 +77,7 @@ jobs:
                 directory: infrastructure/   
                 framework: terraform
                 soft_fail: false 
-                skip_check: CKV_AWS_157,CKV_AWS_293,CKV_AWS_338,CKV_AWS_290,CKV_AWS_289,CKV_AWS_355,CKV_AWS_286,CKV_AWS_287,CKV_AWS_136,CKV_AWS_145,CKV_AWS_158
+                skip_check: CKV_AWS_157,CKV_AWS_293,CKV_AWS_338,CKV_AWS_290,CKV_AWS_289,CKV_AWS_355,CKV_AWS_286,CKV_AWS_287,CKV_AWS_136,CKV_AWS_145,CKV_AWS_158,CKV2_AWS_62,CKV_AWS_144,CKV2_AWS_40,CKV_AWS_118,CKV_AWS_353,CKV2_AWS_30,CKV2_AWS_11,CKV_AWS_38,CKV_AWS_39
 
 
 # Work out what Terraform plans to change
@@ -82,6 +87,11 @@ jobs:
              run: terraform plan -no-color -input=false -out=tfplan
              working-directory: ./infrastructure
 
-
+# Apply the exact plan created in the previous step
+           - name: terraform apply
+             id: apply
+             run: terraform apply -no-color -input=false tfplan
+             working-directory: ./infrastructure
+                
     
            

@@ -146,3 +146,8 @@ resource "aws_nat_gateway" "main2" {
 resource "aws_eip" "main2" {
   domain = "vpc"
 }
+
+#Closes default unusued security group
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.main.id
+}

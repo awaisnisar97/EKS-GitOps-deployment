@@ -43,4 +43,5 @@ resource "aws_vpc_security_group_ingress_rule" "rds" {
   ip_protocol                  = var.ip_protocol
   to_port                      = var.port
   referenced_security_group_id = var.cluster_security_group_id
+  description                  = "Allow PostgreSQL connections from the EKS cluster security group"
 }

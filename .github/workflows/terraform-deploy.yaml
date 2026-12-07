@@ -26,7 +26,7 @@ jobs:
            - name: Configure AWS credentials
              uses: aws-actions/configure-aws-credentials@v6.2.4
              with:
-                role-to-assume: arn:aws:iam::594566440241:role/gh-actions-terraform
+                role-to-assume: arn:aws:iam::594566440241:role/eks-memos-terraform
                 aws-region: eu-west-2
 
 # Install Terraform on the GitHub Actions runner
@@ -57,6 +57,16 @@ jobs:
              run: terraform validate -no-color
              working-directory: ./infrastructure
 
+# Terraform security scan 
+           - name: Run Checkov action
+             id: checkov
+             uses: bridgecrewio/checkov-action@master
+             with:
+                directory: infrastructure/   
+                framework: terraform
+                soft_fail: false 
+
+
 # Work out what Terraform plans to change
 # -out saves that exact plan so the next step can apply it
            - name: terraform plan
@@ -70,7 +80,6 @@ jobs:
              run: terraform apply -no-color -input=false tfplan
              working-directory: ./infrastructure
 
-       
-         
-             
+                
+    
            

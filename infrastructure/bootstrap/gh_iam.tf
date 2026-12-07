@@ -108,6 +108,6 @@ resource "aws_iam_policy" "eks-terraform" {
 }
 
 resource "aws_iam_role_policy_attachment" "terraform-eks" {
-role = aws_iam_role.eks-memos-terraform.name
-policy_arn = aws_iam_policy.eks-terraform.arn 
+  role       = aws_iam_role.eks-memos-terraform.name
+  policy_arn = aws_iam_policy.eks-terraform.arn
 }

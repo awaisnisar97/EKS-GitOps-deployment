@@ -74,11 +74,6 @@ jobs:
              run: terraform plan -no-color -input=false -out=tfplan
              working-directory: ./infrastructure
 
-# Apply the exact plan created in the previous step
-           - name: terraform apply
-             id: apply
-             run: terraform apply -no-color -input=false tfplan
-             working-directory: ./infrastructure
 
                 
     

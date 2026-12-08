@@ -28,7 +28,7 @@ jobs:
             - name: configure AWS credentials
               uses: aws-actions/configure-aws-credentials@v6.2.4
               with:
-                role-to-assume: arn:aws:iam::594566440241:role/gh-actions-terraform
+                role-to-assume: arn:aws:iam::594566440241:role/eks-memos-terraform
                 aws-region: eu-west-2
 
 # Run terraform destroy to tear down the infrastructure built by terraform

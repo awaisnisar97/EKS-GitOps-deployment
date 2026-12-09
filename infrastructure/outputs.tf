@@ -9,3 +9,8 @@ output "rds_address" {
   description = "The address of the RDS instance"
   value       = module.rds.address
 }
+
+output "vpc_id" {
+  description = "The VPC containing the EKS cluster"
+  value       = module.vpc.vpc_id
+}

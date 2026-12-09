@@ -123,6 +123,14 @@ jobs:
            - name: Create Memos database secret
              run: bash scripts/create-memos-secret.sh
 
-           - name: apply argocd directory
-             run: kubectl apply -f kubernetes/argocd
+           - name: Deploy controllers and applications
+             run: |
+               VPC_ID=$(terraform -chdir=infrastructure output -raw vpc_id)
+               sed -i "s|vpcId: .*|vpcId: $VPC_ID|" kubernetes/argocd/load-balancer-controller.yaml
+
+               kubectl apply -f kubernetes/argocd/load-balancer-controller.yaml
+               kubectl wait --for=create deployment/aws-load-balancer-controller -n kube-system --timeout=180s
+               kubectl rollout status deployment/aws-load-balancer-controller -n kube-system --timeout=300s
+
+               kubectl apply -f kubernetes/argocd
           

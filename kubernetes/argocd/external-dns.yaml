@@ -14,6 +14,8 @@ spec:
         provider:
           name: "aws" 
         domainFilters: ["eks.awaiscloud.click"]
+        extraArgs:
+        - --aws-zone-match-parent
         sources: ["ingress"]
         policy: sync
         txtOwnerId: "eks-memos"

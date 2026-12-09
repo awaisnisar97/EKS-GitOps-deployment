@@ -38,6 +38,7 @@ jobs:
                 context: ./app/memos
                 load: true 
                 tags: memos:${{ github.sha }}
+                build-args: VERSION=26.12.0
 
 # Scan the image for known security vulnerabilities
 # The workflow fails if HIGH or CRITICAL vulnerabilities are found

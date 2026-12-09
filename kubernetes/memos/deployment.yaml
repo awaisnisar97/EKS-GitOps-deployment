@@ -27,6 +27,8 @@ spec:
               secretKeyRef: 
                 name: memos-db
                 key: dsn
+          - name: MEMOS_PORT
+            value: "8081"
         readinessProbe:
             httpGet:
               path: /healthz

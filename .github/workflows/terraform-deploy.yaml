@@ -95,6 +95,34 @@ jobs:
              run: terraform apply -no-color -input=false tfplan
              working-directory: ./infrastructure
      
+# Connect to the EKS cluster created by Terraform
+           - name: connect to EKS
+             run : aws eks update-kubeconfig --name eks-cluster --region eu-west-2
 
-    
-           
+# Install ArgoCD on the EKS cluster
+           - name: add argocd chart repo
+             run: helm repo add argo https://argoproj.github.io/argo-helm
+           - name: install argocd
+             run: helm upgrade --install argocd argo/argo-cd --namespace argocd --create-namespace --wait
+          
+
+           - name: Get database secret ARN
+             id: database_secret
+             working-directory: ./infrastructure
+             run: | 
+              echo "arn=$(terraform output -raw master_user_secret)" >> "$GITHUB_OUTPUT"
+              echo "address=$(terraform output -raw rds_address)" >> "$GITHUB_OUTPUT"
+            
+           - name: Retrieve database credentials
+             uses: aws-actions/aws-secretsmanager-get-secrets@v4
+             with:
+              secret-ids: |
+               DB_PASS, ${{ steps.database_secret.outputs.arn }}
+              parse-json-secrets: true
+     
+           - name: Create Memos database secret
+             run: bash scripts/create-memos-secret.sh
+
+           - name: apply argocd directory
+             run: kubectl apply -f kubernetes/argocd
+          

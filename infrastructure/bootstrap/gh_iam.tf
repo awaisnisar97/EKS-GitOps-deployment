@@ -120,6 +120,7 @@ resource "aws_iam_policy" "eks-terraform" {
           "kms:DescribeKey",
           "secretsmanager:CreateSecret",
           "secretsmanager:TagResource",
+          "secretsmanager:GetSecretValue"
         ]
         Resource = "*"
       }

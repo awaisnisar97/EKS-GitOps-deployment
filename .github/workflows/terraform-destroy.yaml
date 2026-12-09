@@ -37,4 +37,4 @@ jobs:
               uses: dflook/terraform-destroy@v2
               with: 
                 path: ./infrastructure
-                
+           

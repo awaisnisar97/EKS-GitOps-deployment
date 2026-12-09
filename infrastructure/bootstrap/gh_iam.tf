@@ -119,10 +119,14 @@ resource "aws_iam_policy" "eks-terraform" {
         Action = [
           "kms:DescribeKey",
           "secretsmanager:CreateSecret",
-          "secretsmanager:TagResource",
-          "secretsmanager:GetSecretValue"
+          "secretsmanager:TagResource"
         ]
         Resource = "*"
+      },
+      {
+        Effect   = "Allow"
+        Action   = "secretsmanager:GetSecretValue"
+        Resource = "arn:aws:secretsmanager:eu-west-2:594566440241:secret:rds!db-*"
       }
     ]
   })

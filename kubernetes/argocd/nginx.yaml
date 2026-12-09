@@ -12,6 +12,14 @@ spec:
     helm:
       valuesObject:
         controller:
+        prometheus:
+          create: true
+          service:
+            create: true
+          serviceMonitor:
+            create: true
+            labels:
+              release: monitoring
           replicaCount: 2
           topologySpreadConstraints:
             - maxSkew: 1

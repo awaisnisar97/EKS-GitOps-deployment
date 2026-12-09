@@ -14,7 +14,7 @@ spec:
       valuesObject:
         clusterName: eks-cluster
         region: eu-west-2
-        vpcId: vpc-0ac137869c192167a
+        vpcId: ""
         serviceAccount: 
           create: true
           name: aws-load-balancer-controller
